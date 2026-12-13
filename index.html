@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>House Price Prediction</title>
+  <style>
+    body { font-family: Arial; background: #f0f2f5; text-align: center; padding-top: 40px; }
+    .box { background: white; width: 380px; margin: auto; padding: 30px; border-radius: 15px; box-shadow: 0 0 15px #ccc; }
+    input { width: 90%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #ccc; }
+    button { background: #007bff; color: white; padding: 12px 30px; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    h2 { color: green; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>🏠 House Price Prediction</h1>
+    <p>Details enter cheyi, Price telusuko!</p>
+    <form action="/predict" method="post">
+      <input type="number" name="area" placeholder="Area in Sq.Ft (Ex: 1500)" required>
+      <input type="number" name="rooms" placeholder="No. of Rooms (Ex: 3)" required>
+      <input type="number" name="age" placeholder="House Age in Years (Ex: 5)" required>
+      <button type="submit">Predict Price</button>
+    </form>
+    {% if prediction %}
+      <h2>{{ prediction }}</h2>
+      <p>Area: {{ area }} Sq.Ft | Rooms: {{ rooms }} | Age: {{ age }} Years</p>
+    {% endif %}
+  </div>
+</body>
+</html>
